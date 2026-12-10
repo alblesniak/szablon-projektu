@@ -2,7 +2,7 @@
 
 Wersja: v1 · Data rozpoznania: 2026-11-26 · Przygotował: prowadzący · Zespół: [imiona] · **Status: gotowa (droga ręczna)**
 
-Dla warstwy `lalka-recepcja` (recepcja 2026). Dalej: [przepis 4: ręczna próbka](../../docs/przepisy/04_reczna_probka.md).
+Dla warstwy `lalka-recepcja` (recepcja 2026). Dalej: [przepis 4: ręczna próbka](../../docs/przepisy/04_reczna_probka.md#zakaz-programow).
 
 | Pole | Co wpisać | Odpowiedź |
 |---|---|---|

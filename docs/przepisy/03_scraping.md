@@ -150,7 +150,7 @@ print("Zapisano", len(cytaty), "wierszy do data/processed/cytaty.csv")
 
 ## Później: prawdziwy portal
 
-1. **Czy wolno?** Zanim napiszecie scraper dla prawdziwego serwisu, sprawdźcie jego regulamin i `https://adres-portalu/robots.txt`. Jeśli regulamin zabrania botów (jak Filmweb), scrapera nie piszemy: zostaje [ręczna próbka](04_reczna_probka.md).
+1. **Czy wolno?** Zanim napiszecie scraper dla prawdziwego serwisu, sprawdźcie jego regulamin i `https://adres-portalu/robots.txt`. Jeśli regulamin zabrania botów (jak Filmweb), scrapera nie piszemy: zostają [teksty przepisane ręcznie](04_reczna_probka.md#zakaz-programow).
 2. **Czy tekst jest w HTML?** Otwórzcie stronę z tekstami, naciśnijcie **Ctrl+U** (na Macu **Cmd+Option+U**), czyli źródło strony, i wyszukajcie (**Ctrl+F**) fragment komentarza albo recenzji.
     - **Jest** → scraper jak w krokach 3–6: selektory znajdziecie przez **Zbadaj**.
     - **Nie ma** → tekst dociąga JavaScript i `requests` go nie zobaczy. Sprawdźcie, czy serwis ma oficjalne API, i porozmawiajcie z prowadzącym. Nie korzystajcie z ukrytych, nieopisanych adresów serwisu bez sprawdzenia regulaminu.
@@ -159,6 +159,6 @@ print("Zapisano", len(cytaty), "wierszy do data/processed/cytaty.csv")
 5. **Skala** dopiero po sprawdzeniu próbki. Przy dużej liczbie stron zapisujcie postęp (które strony już pobrano), żeby po przerwie nie zaczynać od nowa.
 
 > [!WARNING]
-> **Kiedy przestać:** strona wymaga logowania, pokazuje CAPTCHA, ma paywall, zwraca błąd **403** (brak dostępu) albo **429** (za dużo zapytań), albo regulamin zabrania programów (botów). Nie obchodzimy tych zabezpieczeń: przerywamy, zapisujemy to w karcie źródła i przechodzimy do [ręcznej próbki](04_reczna_probka.md). Tak jest z Filmwebem i Reddittem.
+> **Kiedy przestać:** strona wymaga logowania, pokazuje CAPTCHA, ma paywall, zwraca błąd **403** (brak dostępu) albo **429** (za dużo zapytań), albo regulamin zabrania programów (botów). Nie obchodzimy tych zabezpieczeń: przerywamy, zapisujemy to w karcie źródła i przechodzimy do [tekstów przepisanych ręcznie](04_reczna_probka.md#zakaz-programow). Tak jest z Filmwebem i Reddittem.
 
 [← Przepis 2](02_youtube.md) · [Przepisy](README.md) · [Przepis 4: ręczna próbka →](04_reczna_probka.md)

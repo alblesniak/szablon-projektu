@@ -13,6 +13,8 @@ Przepis to tutorial: krok po kroku, z kodem do wklejenia do notatnika i z wyniki
 
 Na koniec: karta projektu (pola 1–4 w `README.md`), **Zatwierdź** i **Synchronizuj zmiany**.
 
+**Po pobraniu:** [4. Ręczna próbka: czytanie i kodowanie w Excelu](04_reczna_probka.md). Czytacie 100 tekstów, ustalacie kategorie i kodujecie je ręcznie, zanim napiszecie prompt.
+
 ## Cztery drogi do danych
 
 | Droga | Kiedy | Przykład | Przepis |
@@ -20,9 +22,9 @@ Na koniec: karta projektu (pola 1–4 w `README.md`), **Zatwierdź** i **Synchro
 | **Gotowy plik lub eksport** | serwis udostępnia pliki do pobrania | Wolne Lektury: TXT, EPUB | [1. API bez klucza](01_api_bez_klucza.md) |
 | **Oficjalne API** | serwis ma interfejs dla programów; czasem trzeba założyć klucz | YouTube Data API | [2. Komentarze z YouTube](02_youtube.md) |
 | **Scraping** | dane są tylko na stronach WWW, a regulamin i `robots.txt` na to pozwalają | strony bez zakazu botów | [3. Scraping strony](03_scraping.md) |
-| **Ręczna próbka** | API jest niedostępne, a regulamin albo `robots.txt` zabrania programów | Filmweb, Reddit | [4. Ręczna próbka](04_reczna_probka.md) |
+| **Teksty przepisane ręcznie** | API jest niedostępne, a regulamin albo `robots.txt` zabrania programów | Filmweb, Reddit | [4. Ręczna próbka, na końcu](04_reczna_probka.md#zakaz-programow) |
 
-Zawsze wybierajcie drogę **najwyżej** w tabeli. API jest stabilniejsze i bezpieczniejsze prawnie niż scraping, a gotowy plik jest prostszy niż API. Ręczna próbka jest ostatnia, ale w pełni uprawniona: kilkadziesiąt dobrze dobranych tekstów to w humanistyce normalna próba.
+Zawsze wybierajcie drogę **najwyżej** w tabeli. API jest stabilniejsze i bezpieczniejsze prawnie niż scraping, a gotowy plik jest prostszy niż API. Ręczne przepisywanie jest ostatnie i tylko wtedy, gdy serwis zabrania programów: w projekcie pracujemy na dużych zbiorach.
 
 ```mermaid
 flowchart TD
@@ -36,7 +38,7 @@ flowchart TD
     G -- tak --> H{"Tekst jest w HTML strony?"}
     H -- tak --> I["Scraping<br/>(przepis 3)"]
     H -- "nie, ładuje go JavaScript" --> J["Porozmawiaj z prowadzącym<br/>albo zmień źródło"]
-    G -- nie --> K["Ręczna próbka<br/>(przepis 4)"]
+    G -- nie --> K["Teksty przepisane ręcznie<br/>(przepis 4, na końcu)"]
 ```
 
 ## Rytm pracy: plan → próbka → sprawdzenie → skala

@@ -1,84 +1,127 @@
-# Przepis 4. Ręczna próbka: Filmweb, Reddit i inne serwisy bez API
+# Przepis 4. Ręczna próbka: czytanie i kodowanie w Excelu
 
-**Kiedy:** serwis nie ma API dostępnego dla was, a regulamin albo `robots.txt` zabrania programów, które pobierają strony. Tak jest dziś z Filmwebem i Reddittem.
-**Wynik:** tabela CSV z 20–30 tekstami przepisanymi ręcznie, sprawdzona w notatniku i zapisana w `data/processed/teksty.csv`.
-**Czas:** ok. 45 minut na 20 tekstów.
+**Kiedy:** macie już pobrane teksty (przepisy 1–3), a nie macie jeszcze kategorii ani promptu. Zanim model cokolwiek zakoduje, sami czytacie próbkę i ustalacie, co w ogóle kodować.
+**Wynik:** arkusz z zapiskami, wywód w `notatki/01_czytanie_probki.md`, karta kodowa v1 w `prompts/` i kody ręczne 100 tekstów w `data/processed/kody_reczne.csv`.
+**Czas:** ok. 4,5 godziny na 100 tekstów: 1,5 h czytania, 1 h grupowania, 2 h kodowania.
 
 > [!NOTE]
-> **Dlaczego ręcznie?** Regulamin Filmwebu (punkt 8 d) zabrania używania programów (botów), które wysyłają zapytania do serwerów serwisu. Reddit w `robots.txt` blokuje wszystkie programy (`Disallow: /`), a od listopada 2025 dostęp do jego API wymaga wniosku i zgody Reddita. Czytać i notować jak zwykły użytkownik wolno.
->
-> **To wyjątek, nie wzór.** W projekcie pracujemy na dużych zbiorach: z gotowych plików, z API albo ze scrapingu tam, gdzie regulamin na to pozwala. Ręczną próbkę robicie tylko wtedy, gdy serwis zabrania programów, i wtedy jest ona jedyną dozwoloną drogą: nie obchodzimy zakazu, żeby mieć więcej tekstów. Jeśli możecie, dołóżcie drugie źródło z API (np. YouTube), które da duży zbiór. Wyniki z ręcznej próbki opisujcie ostrożnie i zawsze podawajcie zasadę doboru.
+> **Przykład w tym przepisie:** mikrobadanie prowadzącego, czyli 1270 komentarzy pobranych przez API spod filmu na YouTube o tym, czy brutalne gry powodują agresję. Pytanie badawcze: *jak komentujący uzasadniają swoje stanowisko wobec tezy, że gry powodują agresję?* Liczby i cytaty poniżej pochodzą z prawdziwego czytania z 10.12.2026. Całe notatki: [repozytorium mikrobadania](https://github.com/alblesniak/mikrobadanie-gry-agresja/tree/main/notatki) (prywatne, dostęp przez prowadzącego).
+
+**Gdzie co robicie** (więcej: [Kodowanie: co w notatniku, co w Excelu](../podrecznik/11_kodowanie_w_excelu.md)):
+
+| Czynność | Gdzie |
+|---|---|
+| losowanie próbki, tworzenie arkuszy, przenoszenie kodów do CSV | notatnik z Copilotem |
+| czytanie, zapiski, grupowanie, kodowanie | **Excel** (albo Arkusze Google, LibreOffice) |
+| wywód i karta kodowa | pliki Markdown w codespace |
 
 ## Krok po kroku
 
-**Krok 1. Karta.** Skopiujcie gotową kartę jako `prompts/karta_zrodla_v1.md`: [Filmweb](../../prompts/karty/lalka_recepcja_filmweb.md) albo [Reddit](../../prompts/karty/lalka_recepcja_reddit.md). W polu „Skąd” wpiszcie adresy stron, z których bierzecie teksty.
+**Krok 1. Próbka do czytania (notatnik).** Wylosujcie 100 tekstów **ze wszystkich**, łącznie z odpowiedziami, z ustalonym `random_state`, żeby losowanie dało się powtórzyć. Użyjcie promptu A z [rozdziału 11](../podrecznik/11_kodowanie_w_excelu.md#prompt-a-arkusz-do-czytania-krok-2). Powstanie `data/processed/probka_czytanie.csv` i arkusz `data/raw/arkusze/czytanie.xlsx` z pustymi kolumnami `zapiska` i `grupa`.
 
-**Krok 2. Zasada doboru.** Zanim otworzycie stronę, zapiszcie w dzienniku decyzji w `README.md`, które teksty bierzecie i dlaczego. Przykłady:
+> W mikrobadaniu pierwsza próbka to było 100 **najnowszych** komentarzy, bo tak je domyślnie zwraca API. Nie było w niej ani jednej odpowiedzi, a odpowiedzi to 401 z 1270 komentarzy. Druga próbka była już losowa: 69 komentarzy głównych i 31 odpowiedzi. Zasadę doboru zapiszcie w dzienniku decyzji w `README.md`.
 
-| Serwis | Zasada doboru |
+**Krok 2. Arkusz na komputer.** W Eksploratorze codespace kliknijcie prawym przyciskiem `czytanie.xlsx` → **Pobierz**. Otwórzcie plik w Excelu. Tekst powinien się zawijać, a pierwszy wiersz ma filtr. W parze: każda osoba pracuje na swojej kopii.
+
+**Krok 3. Pierwsze przejście: zapiski (Excel, ok. 1,5 h).** Czytajcie po kolei. W kolumnie `zapiska` jedno zdanie: co autor **robi**. Nie kategoria, tylko czynność. Nie oceniajcie, kto ma rację. Przykłady z mikrobadania:
+
+| nr | tekst (skrócony) | zapiska |
+|---|---|---|
+| 7 | grał w GTA i Mortal Kombat, „a jednak” jest buddystą | opowiada o sobie; gry rozładowują stres |
+| 12 | po grze strzela z łuku do gołębi, „no cap” | udaje, że się przyznaje; znaczy: bzdura |
+| 29 | badanie z filmu „bez sensu”, za dużo czynników | podważa badania, ale winna gospodarka |
+| 38 | politycy wywołują więcej agresji niż gry | odbija piłeczkę na polityków |
+| 85 | gry mogą powodować agresję, ale tylko z innymi czynnikami | ani za, ani przeciw |
+
+Przy tekstach, które nic nie wnoszą (podziękowania, „XD”, prośby o kolejny odcinek), wystarczy „nie na temat”. Odpowiedzi czytajcie razem z kolumną `tekst_nadrzedny`.
+
+**Krok 4. Drugie przejście: grupy (Excel, ok. 1 h).** Przejrzyjcie zapiski i w kolumnie `grupa` wpiszcie nazwę roboczą (np. `udawane_przyznanie`, `wlasne_doswiadczenie`, `nie_na_temat`). Potem **filtrujcie po kolumnie `grupa` i liczcie**: liczbę wierszy widać na pasku stanu, a całość pokaże tabela przestawna (**Wstaw → Tabela przestawna**, `grupa` do wierszy i do wartości).
+
+W mikrobadaniu z grup wyszło między innymi:
+- tylko **58 na 100** komentarzy dotyczy gier i agresji. Reszta to prośby o odcinki, uwagi o filmie, polityka, memy. Stąd pierwsze pole: `temat`;
+- 45 z 56 komentarzy ze stanowiskiem odrzuca tezę. Samo stanowisko niewiele mówi, ciekawsze jest uzasadnienie. Stąd pole `podstawa`: własne doświadczenie, analogia historyczna, obserwacja innych, badania, autorytet;
+- ironia w 32 na 100, najczęściej jako **udawane przyznanie się** („po grze w X robię Y”). Dosłownie to poparcie tezy, naprawdę jej wyśmianie. Tu model najłatwiej się pomyli;
+- trzy grupy **odrzucone**, choć wyraźne: „gry rozładowują stres”, „odróżniam fikcję od rzeczywistości” i emocje autora. Opisują treść argumentu, a nie odpowiadają na pytanie badawcze.
+
+Zasada: **kategoria musi odpowiadać na pytanie z karty projektu,** a nie tylko dobrze opisywać materiał.
+
+**Krok 5. Wywód (Markdown).** Arkusz to brudnopis. Wnioski zapiszcie w `notatki/01_czytanie_probki.md`, tak żeby osoba, która nie widziała arkusza, zrozumiała, skąd wzięły się kategorie:
+1. dlaczego ta próbka i jak dobrana;
+2. kilka do kilkunastu zapisków jako przykłady (numer, krótki cytat, zapiska);
+3. grupy z liczbami, zawsze z mianownikiem („24 z 58”, nie „dużo”);
+4. czego nie zrobiliście kategorią i dlaczego;
+5. ile przeczytaliście i czy to wystarczy (niżej: „Ile czytać”);
+6. tabela: obserwacja → reguła w prompcie;
+7. 5 trudnych przypadków do pierwszego testu modelu.
+
+Wzór i zasady zapisu: [`notatki/README.md`](../../notatki/README.md).
+
+**Krok 6. Karta kodowa v1 (Markdown).** Z grup powstają pola i dozwolone wartości, każda z definicją i przykładem: `prompts/karta_kodowa_v1.md` (szablon: `prompts/karta_kodowa_szablon.md`). Każda reguła ma źródło w czytaniu, np.:
+
+| Obserwacja z czytania | Reguła w karcie |
 |---|---|
-| Filmweb | 10 najnowszych i 10 najwyżej ocenianych opinii pod serialem; pomijamy opinie krótsze niż 10 słów |
-| Reddit | komentarze najwyższego poziomu z 3 wątków o serialu, sortowanie „Najlepsze”, po 8–10 z wątku |
+| udawane przyznanie się (12, 16, 55) | najpierw oceń ironię, potem stanowisko według intencji, a nie dosłownego sensu |
+| 13 z 31 odpowiedzi niezrozumiałych bez wątku | odpowiedź koduj razem z komentarzem nadrzędnym, ale oceniaj tylko odpowiedź |
+| uzasadnienie jest tylko tam, gdzie jest stanowisko | gdy `stanowisko = brak`, to `podstawa = brak` |
 
-Bez zasady doboru próbka sama wybiera tezę: bierze się teksty, które pasują do tego, co chcemy pokazać.
+**Krok 7. Arkusz kodowania i kodowanie (notatnik, potem Excel, ok. 2 h).** Dopiero teraz wiadomo, jakie kolumny ma mieć arkusz. Prompt B z [rozdziału 11](../podrecznik/11_kodowanie_w_excelu.md#prompt-b-arkusz-kodowania-z-listami-rozwijanymi-krok-6) czyta waszą kartę i tworzy `kodowanie_v1.xlsx`: kolumna na każde pole z listą rozwijaną dozwolonych wartości i kolumna `uwagi`. Zanim go uruchomicie, sprawdźcie słownik pól, który Copilot wypisze, z kartą. Pobierzcie arkusz i zakodujcie wszystkie 100 tekstów. Trudne przypadki opiszcie w `uwagi`. W parze każda osoba koduje osobno, bez zaglądania do drugiej.
 
-**Krok 3. Tabela.** Najwygodniej w arkuszu (Google Sheets, Excel, LibreOffice). Pierwszy wiersz to nagłówki, dokładnie takie:
+**Krok 8. Kody do repozytorium (notatnik).** Wgrajcie wypełniony arkusz z powrotem do `data/raw/arkusze/` (przeciągnięcie na folder w Eksploratorze) i uruchomcie prompt C z [rozdziału 11](../podrecznik/11_kodowanie_w_excelu.md#prompt-c-kody-z-excela-do-csv-krok-8). Notatnik wypisze puste i błędne wartości, a potem zapisze `data/processed/kody_reczne.csv`: same `id` i kody, bez tekstów. Zróbcie commit **przed** pierwszym testem modelu. Od tej chwili kodów ręcznych nie poprawiacie, nawet gdy model okaże się mieć rację: błędy zapisujecie w notatkach.
 
-```
-id,tekst,id_autora,ocena,data_publikacji,url,zrodlo,data_pobrania
-```
+## Ile czytać
 
-| Kolumna | Co wpisać |
-|---|---|
-| `id` | kolejny numer: `fw_001`, `fw_002`… albo `rd_001`… |
-| `tekst` | cały tekst opinii albo komentarza, skopiowany ze strony |
-| `id_autora` | **zamiast nicka** identyfikator: `autor_001`, `autor_002`…; ten sam nick dostaje zawsze ten sam numer |
-| `ocena` | Filmweb: ocena autora (1–10); Reddit: liczba punktów albo puste |
-| `data_publikacji` | data pod tekstem, w formacie `2026-11-20` |
-| `url` | adres konkretnej opinii albo komentarza; na Reddicie: **Udostępnij → Kopiuj link** |
-| `zrodlo` | `Filmweb` albo `Reddit` |
-| `data_pobrania` | dzisiejsza data |
+- **100 tekstów do zbudowania kategorii** wystarczy, jeśli pod koniec nie pojawia się nic nowego. W mikrobadaniu ostatnia nowa wartość pojawiła się w 66. komentarzu, a w kolejnych 34 były już tylko nowe przykłady. Jeśli nowe rodzaje pojawiają się do końca setki, dobierzcie kolejne 50.
+- **Losowo, ze wszystkich tekstów,** a nie najnowsze ani najpopularniejsze.
+- Ta sama setka posłuży do **testu promptu** (przepis na test: kolejny etap). Do **walidacji** potrzebna będzie nowa próba 50 tekstów, kodowana ręcznie, zanim zobaczycie wynik modelu.
+
+## Po tym przepisie powinniście mieć
+
+- `data/processed/probka_czytanie.csv` (100 wierszy) i `data/processed/kody_reczne.csv` (100 wierszy, bez tekstów), oba w repozytorium;
+- `notatki/01_czytanie_probki.md` z wywodem i `prompts/karta_kodowa_v1.md`;
+- wpisy w dzienniku decyzji: zasada doboru próbki i lista kategorii;
+- arkusze `.xlsx` w `data/raw/arkusze/`, poza repozytorium (są w nich pełne teksty).
+
+**Typowe kłopoty:**
+
+| Objaw | Co znaczy | Co zrobić |
+|---|---|---|
+| `ModuleNotFoundError: No module named 'openpyxl'` | biblioteka nie jest zainstalowana w codespace | w terminalu: `pip install openpyxl` |
+| lista rozwijana nie przyjmuje wartości, którą chcecie wpisać | tej wartości nie ma w karcie | nie wpisujcie jej obok listy; zapiszcie w `uwagi`, a jeśli to częste, zmieńcie kartę (v2) i wygenerujcie nowy arkusz |
+| prompt C wypisuje puste pola | pominięte wiersze | uzupełnijcie w Excelu i wgrajcie plik jeszcze raz |
+| plik w Eksploratorze jest szary | jest w `data/raw/`, poza repozytorium | tak ma być |
+| w arkuszu krzaki zamiast polskich znaków | otworzyliście CSV, a nie `.xlsx` | otwierajcie arkusz `.xlsx` z notatnika; CSV z Excela zapisujcie jako **CSV UTF-8** |
+
+<a id="zakaz-programow"></a>
+## Gdy serwis zabrania programów: teksty przepisane ręcznie (Filmweb, Reddit)
+
+Czasem nawet pobranie tekstów trzeba zrobić ręcznie. Regulamin Filmwebu (punkt 8 d) zabrania botów. Reddit w `robots.txt` blokuje wszystkie programy (`Disallow: /`), a dostęp do jego API wymaga wniosku i zgody. Czytać i notować jak zwykły użytkownik wolno.
 
 > [!IMPORTANT]
-> **Nicków nie przepisujecie do tabeli.** Od razu wpisujecie `autor_001`. Jeśli musicie pamiętać, kto jest kim (np. żeby rozpoznać tę samą osobę w dwóch wątkach), zapiszcie słownik `nick → autor_001` w osobnym pliku `data/raw/slownik_autorow.csv`. Ten plik nie trafia do repozytorium.
+> **To wyjątek, nie wzór.** W projekcie pracujemy na dużych zbiorach: z gotowych plików, z API albo ze scrapingu tam, gdzie regulamin na to pozwala. Ręczne przepisywanie robicie tylko wtedy, gdy serwis zabrania programów, i wtedy jest ono jedyną dozwoloną drogą: nie obchodzimy zakazu, żeby mieć więcej tekstów. Jeśli możecie, dołóżcie drugie źródło z API (np. YouTube), które da duży zbiór.
 
-**Krok 4. Plik w codespace.** W arkuszu: **Plik → Pobierz → CSV** (w Excelu: **Zapisz jako → CSV UTF-8**). W codespace w **Eksploratorze** przeciągnijcie plik do folderu `data/raw/` i nazwijcie go np. `filmweb_opinie.csv`. Plik będzie szary: `data/raw/` nie trafia do repozytorium.
+1. **Karta źródła:** gotowa dla [Filmwebu](../../prompts/karty/lalka_recepcja_filmweb.md) albo [Reddita](../../prompts/karty/lalka_recepcja_reddit.md); skopiujcie ją jako `prompts/karta_zrodla_v1.md`.
+2. **Zasada doboru przed otwarciem strony,** zapisana w dzienniku, np. „10 najnowszych i 10 najwyżej ocenianych opinii pod serialem, bez opinii krótszych niż 10 słów” albo „komentarze najwyższego poziomu z 3 wątków, sortowanie Najlepsze, po 8–10 z wątku”.
+3. **Tabela w Excelu** z nagłówkami `id,tekst,id_autora,ocena,data_publikacji,url,zrodlo,data_pobrania`. Zamiast nicka od razu `autor_001`, `autor_002`… (ten sam nick, ten sam numer). Słownik `nick → autor_001`, jeśli jest potrzebny, tylko w `data/raw/slownik_autorow.csv`.
+4. **Zapis jako CSV UTF-8** i przeciągnięcie do `data/raw/` w codespace.
+5. **Kontrola w notatniku,** np. promptem dla Copilota:
 
-**Krok 5. Kontrola w notatniku.** W notatniku `01_pobranie.ipynb` wklejcie trzy komórki z kodu wzorcowego poniżej, w pierwszej wpiszcie nazwę swojego pliku i uruchomcie je po kolei. Możecie też poprosić Copilota:
-
-```
+```text
 Napisz komórki, które wczytują ../data/raw/filmweb_opinie.csv (kolumny: id, tekst, id_autora, ocena,
 data_publikacji, url, zrodlo, data_pobrania), sprawdzają puste teksty, duplikaty i czy id_autora
 ma postać autor_001, a potem zapisują tabelę do ../data/processed/teksty.csv.
 ```
 
-**Krok 6. Sprawdzenie oczami, dziennik, Commit i Sync.** Przeczytajcie 5 pierwszych wierszy: czy tekst nie jest ucięty i czy polskie znaki są czytelne? Liczbę tekstów i datę zapiszcie w dzienniku decyzji, potem **Zatwierdź** i **Synchronizuj zmiany**. Do repozytorium trafia `data/processed/teksty.csv` bez nicków, a surowa tabela zostaje w `data/raw/`.
-
-## Po uruchomieniu powinniście zobaczyć
-
-- `Wczytano 20 wierszy, 8 kolumn` i `Brakujące kolumny: brak`.
-- `Puste teksty: 0`, `Duplikaty tekstów: 0`, `Wiersze bez identyfikatora autor_NNN: 0`.
-- Tabelę 5 pierwszych tekstów z kolumną `id_autora`.
-- `Zapisano ../data/processed/teksty.csv | 20 tekstów`.
-
-**Typowe kłopoty:**
-
-| Komunikat albo objaw | Co znaczy | Co zrobić |
-|---|---|---|
-| `Brakujące kolumny: ['ocena']` | inna nazwa nagłówka w arkuszu | popraw nagłówek, zapisz CSV jeszcze raz |
-| `ParserError: Error tokenizing data` | przecinek w tekście bez cudzysłowu | zapisz CSV z arkusza, nie pisz go ręcznie; arkusz sam doda cudzysłowy |
-| krzaki zamiast „ą”, „ł” | plik nie jest w UTF-8 | w Excelu wybierz **CSV UTF-8** |
-| `Wiersze bez identyfikatora autor_NNN: 3` | w kolumnie `id_autora` zostały nicki | popraw w arkuszu, zanim cokolwiek zapiszesz do `data/processed/` |
+Dalej czytanie i kodowanie jak w krokach 1–8 wyżej: przy małej liczbie tekstów czytacie wszystkie.
 
 <details>
-<summary>▶ Kod wzorcowy (sprawdzony na przykładowej tabeli 26.11.2026)</summary>
+<summary>▶ Kod wzorcowy kontroli (sprawdzony na przykładowej tabeli 26.11.2026)</summary>
 
 ```python
 # --- komórka 1: parametry ---
 import pathlib
 import pandas as pd
 
-PLIK = pathlib.Path("../data/raw/filmweb_opinie.csv")   # wasz plik z ręczną próbką
+PLIK = pathlib.Path("../data/raw/filmweb_opinie.csv")   # wasz plik z przepisanymi tekstami
 KOLUMNY = ["id", "tekst", "id_autora", "ocena", "data_publikacji", "url", "zrodlo", "data_pobrania"]
 ```
 
@@ -118,12 +161,11 @@ else:
 
 ## Prawo i etyka
 
-- **Regulamin ma pierwszeństwo przed `robots.txt`.** Filmweb nie blokuje stron w `robots.txt`, ale regulamin zabrania botów, więc nie używamy programów. Nie korzystamy też z rozszerzeń do przeglądarki, które pobierają strony za nas.
-- **Nicki to dane osobowe.** W tabeli od początku są identyfikatory. Na stronę projektu trafiają dane zbiorcze i krótkie cytaty bez nicków.
-- **Teksty należą do autorów.** Opinie, recenzje i komentarze są chronione prawem autorskim: publikujemy krótkie cytaty, nie całe teksty.
-- **Model językowy.** Zanim wyślecie teksty z Reddita do modelu językowego, przeczytajcie [Public Content Policy](https://support.reddithelp.com/hc/en-us/articles/26410290525844-Public-Content-Policy) i zapiszcie decyzję w dzienniku. Kodowanie ręczne jest bezpieczną alternatywą.
-- **Dostęp do API Reddita dla badaczy** przechodzi przez wniosek ([r/reddit4researchers](https://www.reddit.com/r/reddit4researchers/)); ma sens tylko przy dłuższym projekcie i może zostać odrzucony.
+- **Arkusze z pełnymi tekstami zostają w `data/raw/`.** Do repozytorium i na stronę trafiają kody, dane zbiorcze i krótkie cytaty bez nicków.
+- **Nie wklejajcie tekstów z arkusza do czatu AI „do zakodowania”.** Kodowanie modelem idzie przez notatnik i API, z zapisaną wersją promptu i nazwą modelu.
+- **Regulamin ma pierwszeństwo przed `robots.txt`.** Gdy regulamin zabrania botów, nie używamy programów ani rozszerzeń do przeglądarki, które pobierają strony za nas.
+- **Reddit i model językowy:** zanim wyślecie teksty z Reddita do modelu, przeczytajcie [Public Content Policy](https://support.reddithelp.com/hc/en-us/articles/26410290525844-Public-Content-Policy) i zapiszcie decyzję w dzienniku.
 
 To nie jest porada prawna. Wątpliwości: Issue z oznaczeniem prowadzącego.
 
-[← Przepis 3](03_scraping.md) · [Przepisy](README.md)
+[← Przepis 3](03_scraping.md) · [Przepisy](README.md) · [Kodowanie w Excelu →](../podrecznik/11_kodowanie_w_excelu.md)

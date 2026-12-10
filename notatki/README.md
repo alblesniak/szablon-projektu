@@ -2,6 +2,8 @@
 
 Tu zapisujecie to, czego nie widać w kodzie: jak czytaliście teksty, co z tego czytania wynikło i dlaczego karta kodowa i prompt wyglądają tak, a nie inaczej. Liczby są w notatnikach, decyzje w skrócie w dzienniku w [README](../README.md#dziennik-decyzji), a tu jest **wywód**, który do nich prowadzi.
 
+Krok po kroku, od losowania próbki do kodów ręcznych: [przepis 4. Ręczna próbka: czytanie i kodowanie w Excelu](../docs/przepisy/04_reczna_probka.md).
+
 Przykład gotowych notatek: [mikrobadanie o komentarzach pod filmem o grach i agresji](https://github.com/alblesniak/mikrobadanie-gry-agresja/tree/main/notatki) (repozytorium prywatne, dostęp przez prowadzącego).
 
 ## Pliki
