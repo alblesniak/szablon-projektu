@@ -5,7 +5,9 @@
 **Czas:** ok. 45 minut na 20 tekstów.
 
 > [!NOTE]
-> **Dlaczego ręcznie?** Regulamin Filmwebu (punkt 8 d) zabrania używania programów (botów), które wysyłają zapytania do serwerów serwisu. Reddit w `robots.txt` blokuje wszystkie programy (`Disallow: /`), a od listopada 2025 dostęp do jego API wymaga wniosku i zgody Reddita. Czytać i notować jak zwykły użytkownik wolno. Mała, dobrze dobrana próbka to w humanistyce pełnoprawna metoda, pod warunkiem że zapiszecie zasadę doboru.
+> **Dlaczego ręcznie?** Regulamin Filmwebu (punkt 8 d) zabrania używania programów (botów), które wysyłają zapytania do serwerów serwisu. Reddit w `robots.txt` blokuje wszystkie programy (`Disallow: /`), a od listopada 2025 dostęp do jego API wymaga wniosku i zgody Reddita. Czytać i notować jak zwykły użytkownik wolno.
+>
+> **To wyjątek, nie wzór.** W projekcie pracujemy na dużych zbiorach: z gotowych plików, z API albo ze scrapingu tam, gdzie regulamin na to pozwala. Ręczną próbkę robicie tylko wtedy, gdy serwis zabrania programów, i wtedy jest ona jedyną dozwoloną drogą: nie obchodzimy zakazu, żeby mieć więcej tekstów. Jeśli możecie, dołóżcie drugie źródło z API (np. YouTube), które da duży zbiór. Wyniki z ręcznej próbki opisujcie ostrożnie i zawsze podawajcie zasadę doboru.
 
 ## Krok po kroku
 
