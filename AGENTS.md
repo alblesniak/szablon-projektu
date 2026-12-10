@@ -24,7 +24,7 @@ To projekt studencki z nowej humanistyki (kulturoznawstwo, studia magisterskie).
 - `prompts/`: prompty, karta kodowa i karty źródeł, w wersjach (v1, v2…).
 - `notatki/`: notatki z czytania próbki i z testu promptu, pisane przez studentów. Kategorie i reguły promptu wynikają z tych notatek: czytaj je przed zmianą karty kodowej, ale ich nie pisz za studentów.
 - `docs/`: strona projektu (GitHub Pages); `docs/przepisy/`: przepisy na pobieranie danych.
-- Biblioteki: tylko z `requirements.txt` (pandas, numpy, matplotlib, plotly, networkx, requests, beautifulsoup4, lxml, openai, scikit-learn). Jeśli potrzebna jest inna, powiedz dlaczego i dopisz ją do `requirements.txt`.
+- Biblioteki: tylko z `requirements.txt` (pandas, numpy, matplotlib, plotly, networkx, requests, beautifulsoup4, lxml, openai, scikit-learn, openpyxl). Jeśli potrzebna jest inna, powiedz dlaczego i dopisz ją do `requirements.txt`.
 
 ## Pobieranie danych
 
@@ -48,6 +48,8 @@ To projekt studencki z nowej humanistyki (kulturoznawstwo, studia magisterskie).
 - Przy danych z API sprawdzaj zasady przechowywania (np. YouTube wymaga usunięcia albo odświeżenia danych po 30 dniach) i przypominaj o wpisie w polu 9 karty projektu.
 
 ## Kodowanie tekstów przez model językowy
+
+- Podział pracy: notatnik służy do generowania i liczenia (próbki, arkusze `.xlsx` z listami rozwijanymi, kodowanie przez API, porównania, wykresy). Czytanie i kodowanie ręczne studenci robią w Excelu, według `docs/podrecznik/11_kodowanie_w_excelu.md`. Nie proponuj kodowania ręcznego w notatniku ani w CSV. Kolumny arkusza bierz z aktualnej karty kodowej projektu.
 
 - Biblioteka `openai`, nazwa modelu w zmiennej `MODEL`, `temperature=0`. Nazwę modelu bierz z listy `client.models.list()` i z dokumentacji OpenAI, nie z pamięci.
 - Nowsze modele z rozumowaniem (np. `gpt-6-luna`) odrzucają `temperature=0` błędem `Unsupported value: 'temperature'`; przyjmują ją razem z `reasoning_effort="none"`. Nie usuwaj `temperature=0`, tylko dodaj ten parametr.

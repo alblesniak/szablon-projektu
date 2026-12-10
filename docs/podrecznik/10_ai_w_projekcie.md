@@ -81,4 +81,4 @@ Copilot w Czacie często nie podaje kodu do wklejenia, tylko **sam zmienia komó
 
 Wiedza o projekcie mieszka w repozytorium, a nie w narzędziu. Zmienicie asystenta albo skończy się wam limit, a zasady zostaną te same: wtedy możecie skopiować treść `AGENTS.md` razem z promptem do dowolnego czatu AI ([Co jeśli…](09_co_jesli.md)). Plany, ceny i modele zmieniają się co kilka miesięcy, więc sprawdzajcie aktualną dokumentację.
 
-[← Co jeśli…](09_co_jesli.md) · [Spis treści](README.md) · [Przepisy na dane →](../przepisy/README.md)
+[← Co jeśli…](09_co_jesli.md) · [Spis treści](README.md) · [Kodowanie w Excelu →](11_kodowanie_w_excelu.md) · [Przepisy na dane →](../przepisy/README.md)

@@ -14,6 +14,9 @@ Przykład gotowych notatek: [mikrobadanie o komentarzach pod filmem o grach i ag
 
 ## Jak czytać: trzy przejścia
 
+Gdzie co robić (notatnik, Excel, Markdown) i prompty do arkuszy: [Kodowanie: co w notatniku, co w Excelu](../docs/podrecznik/11_kodowanie_w_excelu.md). Zapiski i kodowanie robicie w Excelu, a tutaj piszecie wywód.
+
+
 1. **Swobodne czytanie** (planujcie ok. 1,5 godziny na 100 tekstów). Czytacie po kolei, bez kategorii. Przy każdym tekście, który coś mówi, zapisujecie numer i jedno zdanie: co autor **robi** (żartuje, opowiada o sobie, przywołuje badanie, atakuje kogoś). Bez oceniania, kto ma rację.
 2. **Grupowanie** (ok. 1 godzina). Łączycie podobne zapiski w grupy. Każda grupa dostaje nazwę roboczą i 2–3 numery tekstów jako przykłady. Tu powstają kandydaci na kategorie. Zapiszcie też grupy, które odrzucacie, i dlaczego: kategoria musi odpowiadać na pytanie z karty projektu, a nie tylko dobrze opisywać materiał.
 3. **Kodowanie ręczne całej próbki** (ok. 2 godziny). Każdy tekst dostaje wartości ze szkicu kategorii i uwagę, jeśli coś było trudne. Trudne przypadki wypiszcie osobno: na nich zaczniecie test modelu.
