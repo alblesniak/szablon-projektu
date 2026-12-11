@@ -96,8 +96,11 @@ Wzór i zasady zapisu: [`notatki/README.md`](../../notatki/README.md).
 
 Czasem nawet pobranie tekstów trzeba zrobić ręcznie. Regulamin Filmwebu (punkt 8 d) zabrania botów. Reddit w `robots.txt` blokuje wszystkie programy (`Disallow: /`), a dostęp do jego API wymaga wniosku i zgody. Czytać i notować jak zwykły użytkownik wolno.
 
+> [!NOTE]
+> W badaniach naukowych, za zgodą prowadzącego, można w określonych warunkach użyć scrapera mimo zakazu w regulaminie: [przepis 3, wyjątek naukowy](03_scraping.md#wyjatek-naukowy). Bez tej zgody obowiązuje droga ręczna.
+
 > [!IMPORTANT]
-> **To wyjątek, nie wzór.** W projekcie pracujemy na dużych zbiorach: z gotowych plików, z API albo ze scrapingu tam, gdzie regulamin na to pozwala. Ręczne przepisywanie robicie tylko wtedy, gdy serwis zabrania programów, i wtedy jest ono jedyną dozwoloną drogą: nie obchodzimy zakazu, żeby mieć więcej tekstów. Jeśli możecie, dołóżcie drugie źródło z API (np. YouTube), które da duży zbiór.
+> **To wyjątek, nie wzór.** W projekcie pracujemy na dużych zbiorach: z gotowych plików, z API albo ze scrapingu tam, gdzie regulamin na to pozwala. Ręczne przepisywanie robicie tylko wtedy, gdy serwis zabrania programów, a [wyjątek naukowy](03_scraping.md#wyjatek-naukowy) nie ma zastosowania. Nie omijamy zakazu na własną rękę, żeby mieć więcej tekstów. Jeśli możecie, dołóżcie drugie źródło z API (np. YouTube), które da duży zbiór.
 
 1. **Karta źródła:** gotowa dla [Filmwebu](../../prompts/karty/lalka_recepcja_filmweb.md) albo [Reddita](../../prompts/karty/lalka_recepcja_reddit.md); skopiujcie ją jako `prompts/karta_zrodla_v1.md`.
 2. **Zasada doboru przed otwarciem strony,** zapisana w dzienniku, np. „10 najnowszych i 10 najwyżej ocenianych opinii pod serialem, bez opinii krótszych niż 10 słów” albo „komentarze najwyższego poziomu z 3 wątków, sortowanie Najlepsze, po 8–10 z wątku”.
@@ -163,7 +166,7 @@ else:
 
 - **Arkusze z pełnymi tekstami zostają w `data/raw/`.** Do repozytorium i na stronę trafiają kody, dane zbiorcze i krótkie cytaty bez nicków.
 - **Nie wklejajcie tekstów z arkusza do czatu AI „do zakodowania”.** Kodowanie modelem idzie przez notatnik i API, z zapisaną wersją promptu i nazwą modelu.
-- **Regulamin ma pierwszeństwo przed `robots.txt`.** Gdy regulamin zabrania botów, nie używamy programów ani rozszerzeń do przeglądarki, które pobierają strony za nas.
+- **Regulamin ma pierwszeństwo przed `robots.txt`.** Gdy regulamin zabrania botów, nie używamy programów ani rozszerzeń do przeglądarki, które pobierają strony za nas, chyba że obejmuje nas [wyjątek naukowy](03_scraping.md#wyjatek-naukowy).
 - **Reddit i model językowy:** zanim wyślecie teksty z Reddita do modelu, przeczytajcie [Public Content Policy](https://support.reddithelp.com/hc/en-us/articles/26410290525844-Public-Content-Policy) i zapiszcie decyzję w dzienniku.
 
 To nie jest porada prawna. Wątpliwości: Issue z oznaczeniem prowadzącego.

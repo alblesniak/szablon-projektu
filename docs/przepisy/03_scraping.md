@@ -150,7 +150,7 @@ print("Zapisano", len(cytaty), "wierszy do data/processed/cytaty.csv")
 
 ## Później: prawdziwy portal
 
-1. **Czy wolno?** Zanim napiszecie scraper dla prawdziwego serwisu, sprawdźcie jego regulamin i `https://adres-portalu/robots.txt`. Jeśli regulamin zabrania botów (jak Filmweb), scrapera nie piszemy: zostają [teksty przepisane ręcznie](04_reczna_probka.md#zakaz-programow).
+1. **Czy wolno?** Zanim napiszecie scraper dla prawdziwego serwisu, sprawdźcie jego regulamin i `https://adres-portalu/robots.txt`. Jeśli regulamin zabrania botów (jak Filmweb), scrapera nie piszemy: zostają [teksty przepisane ręcznie](04_reczna_probka.md#zakaz-programow). Jedyny wyjątek to [badania naukowe za zgodą prowadzącego](#wyjatek-naukowy).
 2. **Czy tekst jest w HTML?** Otwórzcie stronę z tekstami, naciśnijcie **Ctrl+U** (na Macu **Cmd+Option+U**), czyli źródło strony, i wyszukajcie (**Ctrl+F**) fragment komentarza albo recenzji.
     - **Jest** → scraper jak w krokach 3–6: selektory znajdziecie przez **Zbadaj**.
     - **Nie ma** → tekst dociąga JavaScript i `requests` go nie zobaczy. Sprawdźcie, czy serwis ma oficjalne API, i porozmawiajcie z prowadzącym. Nie korzystajcie z ukrytych, nieopisanych adresów serwisu bez sprawdzenia regulaminu.
@@ -159,6 +159,22 @@ print("Zapisano", len(cytaty), "wierszy do data/processed/cytaty.csv")
 5. **Skala** dopiero po sprawdzeniu próbki. Przy dużej liczbie stron zapisujcie postęp (które strony już pobrano), żeby po przerwie nie zaczynać od nowa.
 
 > [!WARNING]
-> **Kiedy przestać:** strona wymaga logowania, pokazuje CAPTCHA, ma paywall, zwraca błąd **403** (brak dostępu) albo **429** (za dużo zapytań), albo regulamin zabrania programów (botów). Nie obchodzimy tych zabezpieczeń: przerywamy, zapisujemy to w karcie źródła i przechodzimy do [tekstów przepisanych ręcznie](04_reczna_probka.md#zakaz-programow). Tak jest z Filmwebem i Reddittem.
+> **Kiedy przestać:** strona wymaga logowania, pokazuje CAPTCHA, ma paywall, zwraca błąd **403** (brak dostępu) albo **429** (za dużo zapytań), albo regulamin zabrania programów (botów). Nie obchodzimy zabezpieczeń technicznych: przerywamy, zapisujemy to w karcie źródła i przechodzimy do [tekstów przepisanych ręcznie](04_reczna_probka.md#zakaz-programow). Tak jest z Filmwebem i Reddittem. Sam zakaz w regulaminie można pominąć tylko na zasadach opisanych niżej; blokad technicznych nie obchodzimy nigdy.
+
+<a id="wyjatek-naukowy"></a>
+## Wyjątek: badania naukowe
+
+Prawo autorskie pozwala uczelniom kopiować utwory do automatycznej analizy tekstów w niekomercyjnych badaniach naukowych (art. 26² [ustawy o prawie autorskim](https://eli.gov.pl/eli/DU/2024/1254/ogl/pol/pdf)). Unijna dyrektywa, z której ten przepis wynika, stanowi, że umowa nie może tego wyłączyć ([art. 7 ust. 1 dyrektywy 2019/790](https://eur-lex.europa.eu/eli/dir/2019/790/oj)). Dlatego scraper bywa dopuszczalny także wtedy, gdy regulamin serwisu zabrania botów.
+
+Wszystkie warunki muszą być spełnione:
+
+1. **Zgoda prowadzącego** dla konkretnego serwisu, zapisana w Issue.
+2. **Cel naukowy, bez zarabiania.**
+3. **Mało i powoli:** tylko tyle stron, ile wymaga pytanie badawcze, z przerwami co najmniej kilku sekund.
+4. **Prywatne repozytorium,** a pełne teksty tylko w `data/raw/`. Dostęp mają wyłącznie zespół i prowadzący.
+5. **Bez publikowania całych tekstów i nicków:** na stronę trafiają dane zbiorcze i krótkie cytaty.
+6. **Bez obchodzenia blokad:** błąd 403 lub 429, CAPTCHA, logowanie albo paywall kończą pobieranie.
+
+W dzienniku decyzji zapiszcie podstawę (art. 26²), datę i zakres pobrania. Wyjątek dotyczy praw autorskich i baz danych; zasady ochrony danych osobowych obowiązują bez zmian. To nie jest porada prawna.
 
 [← Przepis 2](02_youtube.md) · [Przepisy](README.md) · [Przepis 4: ręczna próbka →](04_reczna_probka.md)
